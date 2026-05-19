@@ -1,68 +1,126 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { TopBar } from '@/components/TopBar';
+import { AdminTopbar } from '@/components/admin/AdminTopbar';
 
-const DEVICES = [
-  { id: 'INV-WEG-001', type: 'WEG', color: '#60a5fa', bg: 'rgba(96,165,250,0.08)', border: 'rgba(96,165,250,0.3)', status: 'ok', conf: 99, last: '2 min atras' },
-  { id: 'INV-FRONIUS-002', type: 'Fronius', color: '#5dcaa5', bg: 'rgba(93,202,165,0.08)', border: 'rgba(93,202,165,0.3)', status: 'ok', conf: 97, last: '5 min atras' },
-  { id: 'INV-SUNGROW-003', type: 'Sungrow', color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.3)', status: 'err', conf: 71, last: '30 min atras' },
-  { id: 'BIO-SENSOR-001', type: 'Biogas', color: '#6ed17a', bg: 'rgba(110,209,122,0.08)', border: 'rgba(110,209,122,0.3)', status: 'ok', conf: 94, last: '1 min atras' },
+const g = (v: string) => 'var(--' + v + ')';
+
+const METRICS = [
+  { label: 'MRR', value: 'R$ 4.280', unit: 'receita mensal', trend: '↑ 18% vs mes anterior', tc: '#4ade80' },
+  { label: 'Produtores ativos', value: '47', unit: 'cadastrados', trend: '↑ 6 novos este mes', tc: '#4ade80' },
+  { label: 'Tokens emitidos', value: '1.284', unit: 'VCC total', trend: '↑ 234 esta semana', tc: '#4ade80' },
+  { label: 'Take Rate arrecadado', value: 'R$ 12.640', unit: 'acumulado', trend: '↑ R$ 1.840 este mes', tc: '#facc15' },
 ];
 
-export default function AdminConsole() {
-  const [user, setUser] = useState({ fullName: 'Admin', role: 'ADMIN' as const });
-  useEffect(() => { const u = localStorage.getItem('verdant_user'); if (u) setUser(JSON.parse(u)); }, []);
+const PRODUCERS = [
+  { name: 'Tales Hack', plan: 'Safra', status: 'Ativo', vcc: '0.037' },
+  { name: 'Granja Modelo', plan: 'Safra', status: 'Ativo', vcc: '0.850' },
+  { name: 'Fazenda Verde', plan: 'Semente', status: 'Ativo', vcc: '0.124' },
+  { name: 'Solar RS', plan: 'Semente', status: 'KYC pendente', vcc: '0.000' },
+  { name: 'Coop. Sul', plan: 'Ecossistema', status: 'Ativo', vcc: '12.400' },
+];
 
+const DMRV = [
+  { device: 'INV-WEG-001', step: 'Normalizacao Claude', conf: 99 },
+  { device: 'INV-FRONIUS-002', step: 'Validacao NASA', conf: 97 },
+  { device: 'BIO-SENSOR-001', step: 'Calculo CO2e', conf: 94 },
+  { device: 'INV-SUNGROW-003', step: 'Aguardando dados', conf: 71 },
+];
+
+const REVENUE = [
+  { label: 'Ecossistema (5%)', value: 'R$ 3.200', pct: 80, color: '#5dcaa5' },
+  { label: 'Safra (10%)', value: 'R$ 2.190', pct: 55, color: '#4db357' },
+  { label: 'Semente (15%)', value: 'R$ 890', pct: 35, color: '#facc15' },
+];
+
+const card = { background: '#112a14', border: '0.5px solid rgba(77,179,87,0.12)', borderRadius: '10px', overflow: 'hidden' as const };
+
+export default function AdminOverview() {
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--green-950)' }}>
-      <TopBar userName={user.fullName} role={user.role} />
-      <div style={{ padding: '24px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h1 style={{ fontSize: '18px', fontWeight: 500, color: 'white', margin: 0 }}>Dispositivos conectados</h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--teal-300)', background: 'rgba(29,158,117,0.1)', border: '0.5px solid rgba(29,158,117,0.25)', borderRadius: '100px', padding: '4px 14px' }}>
-            <span style={{ width: '5px', height: '5px', background: 'var(--teal-300)', borderRadius: '50%', display: 'inline-block' }} />
-            Polygon · {DEVICES.length} ativos
+    <div>
+      <AdminTopbar title="Overview da plataforma" subtitle="Verdant Technologies — painel de controle" />
+      <div style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+
+        {/* Metrics */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '10px' }}>
+          {METRICS.map((m, i) => (
+            <div key={i} style={{ ...card, padding: '14px' }}>
+              <div style={{ fontSize: '10px', color: 'rgba(148,163,184,0.7)', marginBottom: '5px' }}>{m.label}</div>
+              <div style={{ fontSize: '20px', fontWeight: 500, color: 'white' }}>{m.value}</div>
+              <div style={{ fontSize: '10px', color: '#4db357', marginTop: '2px' }}>{m.unit}</div>
+              <div style={{ fontSize: '10px', color: m.tc, marginTop: '4px' }}>{m.trend}</div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+
+          {/* Produtores */}
+          <div style={card}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderBottom: '0.5px solid rgba(77,179,87,0.08)' }}>
+              <span style={{ fontSize: '12px', fontWeight: 500, color: 'white' }}>Produtores recentes</span>
+              <a href="/admin/produtores" style={{ fontSize: '10px', color: '#4db357', textDecoration: 'none' }}>ver todos →</a>
+            </div>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead><tr style={{ background: 'rgba(77,179,87,0.04)' }}>
+                {['Nome','Plano','Status','VCC'].map(h => (
+                  <th key={h} style={{ padding: '6px 14px', fontSize: '9px', color: 'rgba(148,163,184,0.5)', textAlign: 'left', fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' as const }}>{h}</th>
+                ))}
+              </tr></thead>
+              <tbody>
+                {PRODUCERS.map((p, i) => (
+                  <tr key={i} style={{ borderBottom: '0.5px solid rgba(77,179,87,0.06)' }}>
+                    <td style={{ padding: '7px 14px', fontSize: '11px', color: 'rgba(226,232,240,0.8)' }}>{p.name}</td>
+                    <td style={{ padding: '7px 14px' }}>
+                      <span style={{ fontSize: '9px', padding: '2px 7px', borderRadius: '100px', color: '#60a5fa', background: 'rgba(96,165,250,0.1)', border: '0.5px solid rgba(96,165,250,0.2)' }}>{p.plan}</span>
+                    </td>
+                    <td style={{ padding: '7px 14px' }}>
+                      <span style={{ fontSize: '9px', padding: '2px 7px', borderRadius: '100px', color: p.status === 'Ativo' ? '#4ade80' : '#f59e0b', background: p.status === 'Ativo' ? 'rgba(74,222,128,0.1)' : 'rgba(245,158,11,0.1)', border: `0.5px solid ${p.status === 'Ativo' ? 'rgba(74,222,128,0.2)' : 'rgba(245,158,11,0.2)'}` }}>{p.status}</span>
+                    </td>
+                    <td style={{ padding: '7px 14px', fontSize: '11px', color: '#4db357' }}>{p.vcc}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* dMRV */}
+          <div style={card}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', borderBottom: '0.5px solid rgba(77,179,87,0.08)' }}>
+              <span style={{ fontSize: '12px', fontWeight: 500, color: 'white' }}>Pipeline dMRV em tempo real</span>
+              <span style={{ fontSize: '9px', color: '#4ade80', background: 'rgba(74,222,128,0.1)', border: '0.5px solid rgba(74,222,128,0.2)', borderRadius: '100px', padding: '2px 7px' }}>4 ativos</span>
+            </div>
+            {DMRV.map((d, i) => {
+              const cc = d.conf >= 90 ? '#4ade80' : d.conf >= 75 ? '#f59e0b' : '#f87171';
+              return (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 14px', borderBottom: i < DMRV.length - 1 ? '0.5px solid rgba(77,179,87,0.06)' : 'none', fontSize: '11px' }}>
+                  <span style={{ fontFamily: 'monospace', fontSize: '10px', color: 'rgba(110,209,122,0.8)', minWidth: '130px' }}>{d.device}</span>
+                  <span style={{ color: 'rgba(148,163,184,0.6)', flex: 1 }}>{d.step}</span>
+                  <div style={{ width: '60px', height: '3px', background: 'rgba(77,179,87,0.12)', borderRadius: '2px', overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: d.conf + '%', background: cc, borderRadius: '2px' }} />
+                  </div>
+                  <span style={{ fontSize: '10px', color: cc, minWidth: '28px', textAlign: 'right' as const }}>{d.conf}%</span>
+                </div>
+              );
+            })}
           </div>
         </div>
-        <div style={{ background: 'var(--green-900)', border: '0.5px solid rgba(77,179,87,0.15)', borderRadius: '10px', overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr style={{ background: 'rgba(77,179,87,0.07)', borderBottom: '0.5px solid rgba(77,179,87,0.12)' }}>
-                {['Device ID', 'Tipo', 'Status', 'Confianca IA', 'Ultima leitura'].map(h => (
-                  <th key={h} style={{ padding: '10px 16px', fontSize: '10px', color: 'var(--green-400)', textAlign: 'left', fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {DEVICES.map((d, i) => {
-                const cc = d.conf >= 90 ? 'var(--green-400)' : d.conf >= 75 ? '#f59e0b' : '#f87171';
-                return (
-                  <tr key={d.id} style={{ borderBottom: i < DEVICES.length - 1 ? '0.5px solid rgba(77,179,87,0.07)' : 'none' }}>
-                    <td style={{ padding: '12px 16px', fontFamily: 'monospace', fontSize: '11px', color: 'var(--green-200)' }}>{d.id}</td>
-                    <td style={{ padding: '12px 16px' }}>
-                      <span style={{ display: 'inline-block', fontSize: '10px', padding: '2px 10px', borderRadius: '100px', border: '0.5px solid ' + d.border, background: d.bg, color: d.color, fontWeight: 500 }}>{d.type}</span>
-                    </td>
-                    <td style={{ padding: '12px 16px' }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '10px', padding: '2px 10px', borderRadius: '100px', fontWeight: 500, ...(d.status === 'ok' ? { color: '#4ade80', background: 'rgba(74,222,128,0.1)', border: '0.5px solid rgba(74,222,128,0.25)' } : { color: '#f87171', background: 'rgba(248,113,113,0.1)', border: '0.5px solid rgba(248,113,113,0.25)' }) }}>
-                        <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: d.status === 'ok' ? '#4ade80' : '#f87171', display: 'inline-block' }} />
-                        {d.status === 'ok' ? 'Online' : 'Erro'}
-                      </span>
-                    </td>
-                    <td style={{ padding: '12px 16px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <div style={{ height: '4px', width: '70px', background: 'rgba(77,179,87,0.15)', borderRadius: '2px', overflow: 'hidden' }}>
-                          <div style={{ height: '100%', width: d.conf + '%', background: cc, borderRadius: '2px' }} />
-                        </div>
-                        <span style={{ fontSize: '11px', color: cc }}>{d.conf}%</span>
-                      </div>
-                    </td>
-                    <td style={{ padding: '12px 16px', fontSize: '11px', color: 'var(--slate-400)' }}>{d.last}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+
+        {/* Revenue */}
+        <div style={card}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderBottom: '0.5px solid rgba(77,179,87,0.08)' }}>
+            <span style={{ fontSize: '12px', fontWeight: 500, color: 'white' }}>Receita por plano</span>
+            <a href="/admin/financeiro" style={{ fontSize: '10px', color: '#4db357', textDecoration: 'none' }}>detalhes financeiros →</a>
+          </div>
+          {REVENUE.map((r, i) => (
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px 14px', borderBottom: i < REVENUE.length - 1 ? '0.5px solid rgba(77,179,87,0.06)' : 'none' }}>
+              <span style={{ fontSize: '11px', color: 'rgba(148,163,184,0.7)', flex: 1 }}>{r.label}</span>
+              <div style={{ flex: 2, height: '4px', background: 'rgba(77,179,87,0.1)', borderRadius: '2px', overflow: 'hidden' }}>
+                <div style={{ height: '100%', width: r.pct + '%', background: r.color, borderRadius: '2px' }} />
+              </div>
+              <span style={{ fontSize: '11px', color: 'white', fontWeight: 500, minWidth: '60px', textAlign: 'right' as const }}>{r.value}</span>
+            </div>
+          ))}
         </div>
+
       </div>
     </div>
   );

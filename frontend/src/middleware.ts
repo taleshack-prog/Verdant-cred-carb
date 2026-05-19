@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 const PUBLIC_ROUTES = ['/', '/login', '/register', '/marketplace'];
-const PRODUCER_ROUTES = ['/producer'];
+const PRODUCER_ROUTES = ['/producer', '/audit', '/devices'];
 const ADMIN_ROUTES = ['/admin'];
 
 export function middleware(request: NextRequest) {
