@@ -12,7 +12,8 @@ export function TopBar({ userName = 'Usuario', role = 'PRODUCER' }: TopBarProps)
   const pathname = usePathname();
   const links = role === 'ADMIN'
     ? [{ href: '/admin', label: 'Dispositivos' }, { href: '/admin/projects', label: 'Projetos' }]
-    : [{ href: '/producer', label: 'Dashboard' }, { href: '/producer/tokens', label: 'Tokens' }];
+    : [{ href: '/producer', label: 'Dashboard' },
+    { href: '/producer/perfil', label: 'Perfil' }, { href: '/producer/tokens', label: 'Tokens' }];
   const initials = userName.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase();
   const { logout } = useAuth();
 
