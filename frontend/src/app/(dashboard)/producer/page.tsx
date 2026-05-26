@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { TopBar } from '@/components/TopBar';
 
-const API = 'http://localhost:3002/api/v1';
+const API = 'process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002/api/v1'';
 const BARS_MOCK = [30, 55, 70, 90, 100, 85, 75];
 const DMRV = [
   { label: 'Ingestao adapter', value: 'OK' },
