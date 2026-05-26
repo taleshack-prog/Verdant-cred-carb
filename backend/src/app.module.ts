@@ -24,7 +24,7 @@ import { BlockchainModule } from '@modules/blockchain/blockchain.module';
         password: config.get('DB_PASS', 'verdant_secret'),
         database: config.get('DB_NAME', 'verdant_db'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
-        synchronize: config.get('NODE_ENV') !== 'production',
+        synchronize: true,
         logging: config.get('NODE_ENV') === 'development',
       }),
     }),
