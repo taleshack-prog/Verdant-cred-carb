@@ -7,6 +7,7 @@ import { CertificationModule } from '@modules/certification/certification.module
 import { OracleModule } from '@modules/oracle/oracle.module';
 import { BillingModule } from '@modules/billing/billing.module';
 import { DevicesModule } from '@modules/devices/devices.module';
+import { SchedulerModule } from '@modules/scheduler/scheduler.module';
 import { BlockchainModule } from '@modules/blockchain/blockchain.module';
 
 @Module({
@@ -33,6 +34,7 @@ import { BlockchainModule } from '@modules/blockchain/blockchain.module';
     OracleModule,
     BillingModule,
     DevicesModule,
+    SchedulerModule,
     BlockchainModule,
   ],
 })
