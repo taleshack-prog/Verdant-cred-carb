@@ -14,8 +14,8 @@ import { TelemetryEntity } from '@modules/devices/entities/telemetry.entity';
 export class AdminController {
   constructor(
     @InjectRepository(UserEntity) private readonly users: Repository<UserEntity>,
-    @InjectRepository(DeviceEntity) private readonly devices: Repository<DeviceEntity>,
-    @InjectRepository(TelemetryEntity) private readonly telemetry: Repository<TelemetryEntity>,
+    @InjectRepository(DeviceEntity) private readonly devicesRepo: Repository<DeviceEntity>,
+    @InjectRepository(TelemetryEntity) private readonly telemetryRepo: Repository<TelemetryEntity>,
   ) {}
 
   @Get('producers')
@@ -34,17 +34,17 @@ export class AdminController {
 
   @Get('devices')
   async devices() {
-    return this.devices.find({ order: { createdAt: 'DESC' } });
+    return this.devicesRepo.find({ order: { createdAt: 'DESC' } });
   }
 
   @Get('summary')
   async summary() {
     const totalUsers    = await this.users.count();
-    const totalDevices  = await this.devices.count();
-    const onlineDevices = await this.devices.count({ where: { status: 'ONLINE' } });
-    const totalTelemetry = await this.telemetry.count();
+    const totalDevices  = await this.devicesRepo.count();
+    const onlineDevices = await this.devicesRepo.count({ where: { status: 'ONLINE' } });
+    const totalTelemetry = await this.telemetryRepo.count();
 
-    const latestTelemetry = await this.telemetry.find({
+    const latestTelemetry = await this.telemetryRepo.find({
       order: { timestamp: 'DESC' },
       take: 100,
     });
