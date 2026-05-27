@@ -238,9 +238,32 @@ export default function Marketplace() {
             <p style={{ fontSize: '13px', color: 'rgba(148,163,184,0.7)', marginBottom: '24px' }}>
               Seu pedido <span style={{ color: '#4db357', fontFamily: 'monospace' }}>{orderId}</span> foi registrado com sucesso.
             </p>
+            <div style={{ background: '#112a14', border: '0.5px solid rgba(74,222,128,0.3)', borderRadius: '12px', padding: '20px', marginBottom: '16px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 500, color: 'white', marginBottom: '12px' }}>Dados para pagamento via Pix</div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', padding: '6px 0', borderBottom: '0.5px solid rgba(77,179,87,0.1)' }}>
+                <span style={{ color: 'rgba(148,163,184,0.7)' }}>Chave Pix</span>
+                <span style={{ color: '#4ade80', fontWeight: 500, fontFamily: 'monospace' }}>51982543977</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', padding: '6px 0', borderBottom: '0.5px solid rgba(77,179,87,0.1)' }}>
+                <span style={{ color: 'rgba(148,163,184,0.7)' }}>Tipo</span>
+                <span style={{ color: 'white' }}>Telefone</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', padding: '6px 0', borderBottom: '0.5px solid rgba(77,179,87,0.1)' }}>
+                <span style={{ color: 'rgba(148,163,184,0.7)' }}>Favorecido</span>
+                <span style={{ color: 'white' }}>Tales Hack — Verdant Technologies</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', fontWeight: 500, padding: '8px 0 0' }}>
+                <span style={{ color: 'rgba(148,163,184,0.7)' }}>Valor</span>
+                <span style={{ color: '#facc15' }}>R$ {total}</span>
+              </div>
+              <div style={{ marginTop: '10px', fontSize: '11px', color: 'rgba(148,163,184,0.5)' }}>
+                Use o numero do pedido <span style={{ color: '#4db357', fontFamily: 'monospace' }}>{orderId}</span> como descricao do Pix
+              </div>
+            </div>
+
             <div style={{ background: '#112a14', border: '0.5px solid rgba(77,179,87,0.2)', borderRadius: '12px', padding: '20px', marginBottom: '20px', textAlign: 'left' as const }}>
               {[
-                ['1', 'Voce receberá um email com os dados para pagamento via Pix'],
+                ['1', 'Realize o pagamento via Pix para a chave acima'],
                 ['2', 'Apos confirmacao do pagamento (ate 24h), o certificado PDF sera emitido'],
                 ['3', 'O token VCC sera registrado na blockchain Polygon em seu nome'],
                 ['4', 'Voce podera rastrear o credito pelo Audit Trail publico'],
