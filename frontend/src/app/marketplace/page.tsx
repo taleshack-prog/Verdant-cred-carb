@@ -26,8 +26,16 @@ export default function Marketplace() {
 
   async function submitOrder() {
     setLoading(true);
-    await new Promise(r => setTimeout(r, 1500));
     const id = 'ORD-' + Date.now().toString().slice(-6);
+    try {
+      await fetch('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ credit: selected, qty, total, form, orderId: id }),
+      });
+    } catch (e) {
+      console.error('Email nao enviado:', e);
+    }
     setOrderId(id);
     setStep('success');
     setLoading(false);
